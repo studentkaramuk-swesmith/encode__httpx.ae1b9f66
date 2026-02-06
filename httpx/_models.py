@@ -136,7 +136,7 @@ def _obfuscate_sensitive_headers(
         yield k, v
 
 
-class Headers(typing.MutableMapping[str, str]):
+class Headers():
     """
     HTTP headers, as a case-insensitive multi-dict.
     """
