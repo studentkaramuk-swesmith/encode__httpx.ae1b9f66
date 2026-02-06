@@ -255,7 +255,6 @@ class Headers(typing.MutableMapping[str, str]):
         If `split_commas=True` is passed, then any comma separated header
         values are split into multiple return strings.
         """
-        get_header_key = key.lower().encode(self.encoding)
 
         values = [
             item_value.decode(self.encoding)
