@@ -207,10 +207,6 @@ class Headers(typing.MutableMapping[str, str]):
         for _, key, value in self._list:
             str_key = key.decode(self.encoding)
             str_value = value.decode(self.encoding)
-            if str_key in values_dict:
-                values_dict[str_key] += f", {str_value}"
-            else:
-                values_dict[str_key] = str_value
         return values_dict.values()
 
     def items(self) -> typing.ItemsView[str, str]:
