@@ -1076,7 +1076,7 @@ class Response:
                 await self.stream.aclose()
 
 
-class Cookies(typing.MutableMapping[str, str]):
+class Cookies():
     """
     HTTP Cookies, as a mutable mapping.
     """
