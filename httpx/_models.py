@@ -273,10 +273,10 @@ class Headers(typing.MutableMapping[str, str]):
 
     def update(self, headers: HeaderTypes | None = None) -> None:  # type: ignore
         headers = Headers(headers)
+        self._list.extend(headers._list)
         for key in headers.keys():
             if key in self:
                 self.pop(key)
-        self._list.extend(headers._list)
 
     def copy(self) -> Headers:
         return Headers(self, encoding=self.encoding)
