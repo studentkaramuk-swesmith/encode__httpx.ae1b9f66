@@ -203,7 +203,6 @@ class Headers(typing.MutableMapping[str, str]):
         return {key.decode(self.encoding): None for _, key, value in self._list}.keys()
 
     def values(self) -> typing.ValuesView[str]:
-        values_dict: dict[str, str] = {}
         for _, key, value in self._list:
             str_key = key.decode(self.encoding)
             str_value = value.decode(self.encoding)
@@ -212,6 +211,7 @@ class Headers(typing.MutableMapping[str, str]):
             else:
                 values_dict[str_key] = str_value
         return values_dict.values()
+        values_dict: dict[str, str] = {}
 
     def items(self) -> typing.ItemsView[str, str]:
         """
