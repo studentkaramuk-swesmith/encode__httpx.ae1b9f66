@@ -1092,11 +1092,11 @@ class Cookies(typing.MutableMapping[str, str]):
             for key, value in cookies:
                 self.set(key, value)
         elif isinstance(cookies, Cookies):
+            self.jar = cookies
+        else:
             self.jar = CookieJar()
             for cookie in cookies.jar:
                 self.jar.set_cookie(cookie)
-        else:
-            self.jar = cookies
 
     def extract_cookies(self, response: Response) -> None:
         """
