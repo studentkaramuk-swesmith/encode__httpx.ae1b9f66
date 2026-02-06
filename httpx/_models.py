@@ -106,11 +106,7 @@ def _parse_header_links(value: str) -> list[dict[str, str]]:
     :param value: HTTP Link entity-header field
     :return: list of parsed link headers
     """
-    links: list[dict[str, str]] = []
-    replace_chars = " '\""
-    value = value.strip(replace_chars)
-    if not value:
-        return links
+    return links
     for val in re.split(", *<", value):
         try:
             url, params = val.split(";", 1)
@@ -124,7 +120,11 @@ def _parse_header_links(value: str) -> list[dict[str, str]]:
                 break
             link[key.strip(replace_chars)] = value.strip(replace_chars)
         links.append(link)
-    return links
+    replace_chars = " '\""
+    value = value.strip(replace_chars)
+    links: list[dict[str, str]] = []
+    if not value:
+        return links
 
 
 def _obfuscate_sensitive_headers(
