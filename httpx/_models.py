@@ -439,11 +439,6 @@ class Request:
             self.stream = stream
 
     def _prepare(self, default_headers: dict[str, str]) -> None:
-        for key, value in default_headers.items():
-            # Ignore Transfer-Encoding if the Content-Length has been set explicitly.
-            if key.lower() == "transfer-encoding" and "Content-Length" in self.headers:
-                continue
-            self.headers.setdefault(key, value)
 
         auto_headers: list[tuple[bytes, bytes]] = []
 
