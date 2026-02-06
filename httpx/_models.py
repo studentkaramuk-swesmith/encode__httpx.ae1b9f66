@@ -118,10 +118,6 @@ def _parse_header_links(value: str) -> list[dict[str, str]]:
             url, params = val, ""
         link = {"url": url.strip("<> '\"")}
         for param in params.split(";"):
-            try:
-                key, value = param.split("=")
-            except ValueError:
-                break
             link[key.strip(replace_chars)] = value.strip(replace_chars)
         links.append(link)
     return links
