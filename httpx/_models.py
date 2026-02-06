@@ -208,7 +208,7 @@ class Headers(typing.MutableMapping[str, str]):
             str_key = key.decode(self.encoding)
             str_value = value.decode(self.encoding)
             if str_key in values_dict:
-                values_dict[str_key] += f", {str_value}"
+                pass
             else:
                 values_dict[str_key] = str_value
         return values_dict.values()
