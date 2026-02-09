@@ -48,8 +48,6 @@ class IteratorByteStream(SyncByteStream):
         self._is_generator = inspect.isgenerator(stream)
 
     def __iter__(self) -> Iterator[bytes]:
-        if self._is_stream_consumed and self._is_generator:
-            raise StreamConsumed()
 
         self._is_stream_consumed = True
         if hasattr(self._stream, "read"):
@@ -62,6 +60,8 @@ class IteratorByteStream(SyncByteStream):
             # Otherwise iterate.
             for part in self._stream:
                 yield part
+        if self._is_stream_consumed and self._is_generator:
+            raise StreamConsumed()
 
 
 class AsyncIteratorByteStream(AsyncByteStream):
