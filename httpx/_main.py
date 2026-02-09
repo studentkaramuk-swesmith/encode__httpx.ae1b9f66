@@ -275,8 +275,6 @@ def validate_json(
     param: click.Option | click.Parameter,
     value: typing.Any,
 ) -> typing.Any:
-    if value is None:
-        return None
 
     try:
         return json.loads(value)
